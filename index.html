@@ -397,6 +397,8 @@
   .confirm-btn.cancel { background: #eef3ea; color: #5a7a4a; }
   .confirm-btn.ok { background: linear-gradient(180deg, #66bb6a, #43a047); color: #fff; }
   .confirm-btn:active { transform: scale(0.95); }
+  /* v0.7.0 修复：hidden 属性必须能隐藏元素（.sound-overlay 的 display:flex 会盖掉浏览器默认的 [hidden]{display:none}，导致弹窗永远关不掉） */
+  [hidden] { display: none !important; }
   /* ---------- v0.7.0 首次声音选择（样式与确认框一致） ---------- */
   .sound-overlay {
     position: fixed; inset: 0; z-index: 50;
