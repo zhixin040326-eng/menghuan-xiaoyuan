@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>喷泉测试（临时）</title>
+</head>
+<body>
+<p>正在准备喷泉测试存档……</p>
+<script>
+// 临时测试页：给《梦幻小院》预置一个已买喷泉的富存档，然后跳回游戏。
+// 用途：让浏览器验收能直接看到已购喷泉的水动画。验收完即删除本文件。
+// 存档键与格式与游戏 src/save.ts 一致；loadSave 会用 freshSave 补齐缺失字段。
+var board = new Array(49).fill(0);
+board[0] = 1; board[1] = 1; board[2] = 2; board[3] = 2; board[7] = 3;
+board[8] = 1; board[9] = 2; board[14] = 4; board[15] = 1;
+var save = {
+  v: 1,
+  board: board,
+  coins: 5000,
+  stamina: 30,
+  staminaAt: Date.now(),
+  level: 2,
+  xp: 0,
+  merges: 0,
+  best: 4,
+  muted: true,
+  orders: [null, null, null],
+  decor: [1, 2, 3, 4, 5, 6, 7], // 含 7 号「建造漂亮喷泉」
+  lastLoginDate: '',
+  nextRefillAt: Date.now(),
+  refreshCooldownUntil: 0,
+  newbieOrderPending: false,
+  dailyTasksClaimed: 0,
+  tutorialDone: true, // 跳过新手引导
+  lowFx: false,
+  soundAsked: true, // 跳过声音弹窗
+  dayPhase: 'day',
+};
+localStorage.setItem('menghuan-xiaoyuan-save-v1', JSON.stringify(save));
+location.replace('./index.html?v=0.8.0');
+</script>
+</body>
+</html>
